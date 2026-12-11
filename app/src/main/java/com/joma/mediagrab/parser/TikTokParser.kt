@@ -55,7 +55,7 @@ class TikTokParser(
                 extractAwemeId(resolved)
                     ?: return AppResult.Err(AppError.InvalidLink)
             Timber.d("TikTok parse awemeId=%s", awemeId)
-            requestPage(awemeId)
+            requestPage(pageUrlOf(resolved, awemeId))
         } catch (error: IOException) {
             Timber.w(error, "TikTok parse failed")
             AppResult.Err(AppError.Network(error))
@@ -65,9 +65,8 @@ class TikTokParser(
         }
     }
 
-    private suspend fun requestPage(awemeId: String): AppResult<MediaInfo> =
+    private suspend fun requestPage(pageUrl: String): AppResult<MediaInfo> =
         withContext(Dispatchers.IO) {
-            val pageUrl = "${webBase.trimEnd('/')}/@/video/$awemeId"
             val request =
                 Request
                     .Builder()
@@ -92,11 +91,8 @@ class TikTokParser(
         html: String,
         pageUrl: String,
     ): AppResult<MediaInfo> {
-        val data =
-            extractApiData(html)
-                ?: return AppResult.Err(AppError.Parse())
         val detail =
-            data["videoDetail"] as? JsonObject
+            extractDetail(html)
                 ?: return AppResult.Err(AppError.Parse())
         val status = detail["statusCode"]?.jsonPrimitive?.intOrNull
         if (status != null && status != 0) {
@@ -164,8 +160,20 @@ class TikTokParser(
 
     private fun cookieHeader(url: String): String? = url.toHttpUrlOrNull()?.let(cookieJar::headerFor)
 
-    private fun extractApiData(html: String): JsonObject? {
-        val match = API_DATA_PATTERN.find(html) ?: return null
+    private fun extractDetail(html: String): JsonObject? {
+        val apiDetail = extractScript(html, API_DATA_PATTERN)?.get("videoDetail") as? JsonObject
+        if (apiDetail != null) {
+            return apiDetail
+        }
+        val scope = extractScript(html, UNIVERSAL_DATA_PATTERN)?.get("__DEFAULT_SCOPE__") as? JsonObject
+        return scope?.get("webapp.video-detail") as? JsonObject
+    }
+
+    private fun extractScript(
+        html: String,
+        pattern: Regex,
+    ): JsonObject? {
+        val match = pattern.find(html) ?: return null
         return runCatching {
             Json.parseToJsonElement(match.groupValues[1]).jsonObject
         }.getOrNull()
@@ -201,6 +209,17 @@ class TikTokParser(
         return uri.path?.startsWith("/t/") == true
     }
 
+    private fun pageUrlOf(
+        resolved: String,
+        awemeId: String,
+    ): String {
+        val path = runCatching { URI(resolved).path }.getOrNull()
+        val suffix =
+            path?.takeIf { it.isNotEmpty() && it.contains(awemeId) }
+                ?: "/@/video/$awemeId"
+        return "${webBase.trimEnd('/')}$suffix"
+    }
+
     private fun extractAwemeId(url: String): String? {
         for (pattern in AWEME_ID_PATTERNS) {
             val match = pattern.find(url) ?: continue
@@ -219,6 +238,12 @@ class TikTokParser(
         val API_DATA_PATTERN =
             Regex(
                 """<script[^>]*id="api-data"[^>]*>(.*?)</script>""",
+                RegexOption.DOT_MATCHES_ALL,
+            )
+
+        val UNIVERSAL_DATA_PATTERN =
+            Regex(
+                """<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>""",
                 RegexOption.DOT_MATCHES_ALL,
             )
 

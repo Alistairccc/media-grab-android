@@ -60,12 +60,12 @@ class TikTokParserTest {
             assertEquals("https://v16-webapp-prime.tiktok.com/video/tos/example.mp4", stream.url)
             assertTrue(stream.headers["User-Agent"].orEmpty().startsWith("Mozilla/5.0 (iPhone"))
             assertEquals(
-                server.url("/@/video/6718335390845095173").toString(),
+                server.url("/@scout2015/video/6718335390845095173").toString(),
                 stream.headers["Referer"],
             )
 
             val request = checkNotNull(server.takeRequest(5, TimeUnit.SECONDS)) { "no request" }
-            assertEquals("/@/video/6718335390845095173", request.path)
+            assertEquals("/@scout2015/video/6718335390845095173", request.path)
             assertTrue(request.getHeader("User-Agent").orEmpty().startsWith("Mozilla/5.0 (iPhone"))
         }
 
@@ -110,6 +110,34 @@ class TikTokParserTest {
             val media = (result as AppResult.Ok).value
             assertEquals(
                 "https://v16-webapp-prime.tiktok.com/video/tos/fallback.mp4",
+                media.streams.single().url,
+            )
+        }
+
+    @Test
+    fun `parses universal rehydration data`() =
+        runTest {
+            enqueueHtml(
+                """
+                <html><body>
+                <script id="__UNIVERSAL_DATA_FOR_REHYDRATION__" type="application/json">
+                {"__DEFAULT_SCOPE__":{"webapp.video-detail":{"statusCode":0,
+                "itemInfo":{"itemStruct":{"desc":"universal","author":{"nickname":"neo"},
+                "video":{"width":1080,"height":1920,"duration":7,
+                "playAddr":"https://v16-webapp-prime.tiktok.com/video/tos/universal.mp4"}}}}}}
+                </script>
+                </body></html>
+                """.trimIndent(),
+            )
+
+            val result = parser.parse("https://www.tiktok.com/@neo/video/123456789")
+
+            val media = (result as AppResult.Ok).value
+            assertEquals("universal", media.title)
+            assertEquals("neo", media.author)
+            assertEquals(1080, media.width)
+            assertEquals(
+                "https://v16-webapp-prime.tiktok.com/video/tos/universal.mp4",
                 media.streams.single().url,
             )
         }
