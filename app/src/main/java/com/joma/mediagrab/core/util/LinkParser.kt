@@ -15,6 +15,9 @@ object LinkParser {
             "bilibili.com",
             "www.bilibili.com",
             "b23.tv",
+            "bili22.cn",
+            "bili23.cn",
+            "bili33.cn",
             "bili2233.cn",
             "tiktok.com",
         )

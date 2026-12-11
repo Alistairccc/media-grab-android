@@ -34,12 +34,12 @@ class LinkParserTest {
     }
 
     @Test
-    fun acceptsBili2233ShortLinks() {
-        assertEquals(
-            "https://bili2233.cn/BqggOxU",
-            LinkParser.extractFirstSupported("https://bili2233.cn/BqggOxU"),
-        )
-        assertTrue(LinkParser.isSupported("https://bili2233.cn/BqggOxU"))
+    fun acceptsBilibiliShortLinkDomains() {
+        listOf("b23.tv", "bili22.cn", "bili23.cn", "bili33.cn", "bili2233.cn").forEach { host ->
+            val url = "https://$host/BqggOxU"
+            assertEquals(url, LinkParser.extractFirstSupported(url))
+            assertTrue(LinkParser.isSupported(url))
+        }
     }
 
     @Test

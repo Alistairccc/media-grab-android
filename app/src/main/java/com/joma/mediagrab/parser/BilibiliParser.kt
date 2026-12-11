@@ -35,8 +35,7 @@ class BilibiliParser(
     override fun canHandle(url: String): Boolean {
         val host = hostOf(url) ?: return false
         return host == "bilibili.com" || host.endsWith(".bilibili.com") ||
-            host == "b23.tv" || host.endsWith(".b23.tv") ||
-            host == "bili2233.cn" || host.endsWith(".bili2233.cn")
+            isShortLinkHost(host)
     }
 
     override suspend fun parse(url: String): AppResult<MediaInfo> {
@@ -170,7 +169,7 @@ class BilibiliParser(
 
     private suspend fun resolveShortLink(url: String): String? {
         val host = hostOf(url) ?: return null
-        if (!host.endsWith("b23.tv") && !host.endsWith("bili2233.cn")) {
+        if (!isShortLinkHost(host)) {
             return url
         }
         return withContext(Dispatchers.IO) {
@@ -201,7 +200,18 @@ class BilibiliParser(
 
     private fun hostOf(url: String): String? = runCatching { URI(url).host }.getOrNull()?.lowercase()
 
+    private fun isShortLinkHost(host: String): Boolean = SHORT_LINK_HOSTS.any { host == it || host.endsWith(".$it") }
+
     private companion object {
+        val SHORT_LINK_HOSTS =
+            setOf(
+                "b23.tv",
+                "bili22.cn",
+                "bili23.cn",
+                "bili33.cn",
+                "bili2233.cn",
+            )
+
         val BV_PATTERN = Regex("""BV[0-9A-Za-z]{10}""")
 
         val QUALITY_LABELS =

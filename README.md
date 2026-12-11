@@ -54,7 +54,7 @@ Downloads continue in the background if you switch apps. When finished, the file
 | Supported | Not supported |
 |---|---|
 | Douyin single videos (share links / video pages) | Douyin image posts, collections, live streams |
-| Bilibili single videos (`BV` links / `b23.tv` short links) | Bilibili bangumi, live streams, batch queues |
+| Bilibili single videos (`BV` links / Bilibili short links) | Bilibili bangumi, live streams, batch queues |
 | TikTok single videos (`/video/` links / `vm.tiktok.com` short links) | TikTok image posts, live streams |
 | Android 10 (API 29) and above | 1080P DASH audio/video merging |
 | Background downloads, notification cancellation | Sign-in, account sync, cloud history |
