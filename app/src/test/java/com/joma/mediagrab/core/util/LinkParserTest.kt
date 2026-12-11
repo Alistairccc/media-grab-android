@@ -34,6 +34,15 @@ class LinkParserTest {
     }
 
     @Test
+    fun acceptsBili2233ShortLinks() {
+        assertEquals(
+            "https://bili2233.cn/BqggOxU",
+            LinkParser.extractFirstSupported("https://bili2233.cn/BqggOxU"),
+        )
+        assertTrue(LinkParser.isSupported("https://bili2233.cn/BqggOxU"))
+    }
+
+    @Test
     fun extractsTikTokUrlFromShareText() {
         val text = "Watch this https://www.tiktok.com/@user/video/6718335390845095173?is_from_webapp=1"
         assertEquals(

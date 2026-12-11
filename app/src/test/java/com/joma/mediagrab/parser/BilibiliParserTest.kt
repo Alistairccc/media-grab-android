@@ -133,6 +133,7 @@ class BilibiliParserTest {
     @Test
     fun `handles only bilibili hosts`() {
         assertTrue(parser.canHandle("https://b23.tv/abc123"))
+        assertTrue(parser.canHandle("https://bili2233.cn/BqggOxU"))
         assertTrue(parser.canHandle("https://www.bilibili.com/video/BV1egpo6GEH3"))
         assertTrue(parser.canHandle("https://m.bilibili.com/video/BV1egpo6GEH3"))
         assertFalse(parser.canHandle("https://v.douyin.com/Jo9_lP54-AU/"))

@@ -35,7 +35,8 @@ class BilibiliParser(
     override fun canHandle(url: String): Boolean {
         val host = hostOf(url) ?: return false
         return host == "bilibili.com" || host.endsWith(".bilibili.com") ||
-            host == "b23.tv" || host.endsWith(".b23.tv")
+            host == "b23.tv" || host.endsWith(".b23.tv") ||
+            host == "bili2233.cn" || host.endsWith(".bili2233.cn")
     }
 
     override suspend fun parse(url: String): AppResult<MediaInfo> {
@@ -169,7 +170,7 @@ class BilibiliParser(
 
     private suspend fun resolveShortLink(url: String): String? {
         val host = hostOf(url) ?: return null
-        if (!host.endsWith("b23.tv")) {
+        if (!host.endsWith("b23.tv") && !host.endsWith("bili2233.cn")) {
             return url
         }
         return withContext(Dispatchers.IO) {
