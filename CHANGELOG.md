@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-11
+
+### Fixed
+
+- Bilibili share links using the `bili22.cn`, `bili23.cn`, `bili33.cn`, or
+  `bili2233.cn` short-link domains are recognized and resolved again.
+- TikTok videos are fetched from their canonical page URL, and metadata is
+  read from the current `__UNIVERSAL_DATA_FOR_REHYDRATION__` payload when the
+  legacy `api-data` script is absent.
+
 ## [0.5.0] - 2026-11-09
 
 ### Added

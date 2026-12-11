@@ -87,9 +87,9 @@ TikTok 不向所有地区提供公开数据，部分地区或网络会返回限�
 
 ## 下载
 
-从 [Releases](https://github.com/Alistairccc/media-grab-android/releases/latest) 下载最新 APK（当前 `v0.5.0`，Android 10+）。
+从 [Releases](https://github.com/Alistairccc/media-grab-android/releases/latest) 下载最新 APK（当前 `v0.5.1`，Android 10+）。
 
-直接下载：[MediaGrab-0.5.0.apk](https://github.com/Alistairccc/media-grab-android/releases/download/v0.5.0/MediaGrab-0.5.0.apk)
+直接下载：[MediaGrab-0.5.1.apk](https://github.com/Alistairccc/media-grab-android/releases/download/v0.5.1/MediaGrab-0.5.1.apk)
 
 版本变更见 [CHANGELOG.md](CHANGELOG.md)。
 

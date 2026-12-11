@@ -87,9 +87,9 @@ No. MediaGrab handles one video at a time so it does not become a bulk scraping 
 
 ## Download
 
-Get the latest APK from [Releases](https://github.com/Alistairccc/media-grab-android/releases/latest) (current `v0.5.0`, Android 10+).
+Get the latest APK from [Releases](https://github.com/Alistairccc/media-grab-android/releases/latest) (current `v0.5.1`, Android 10+).
 
-Direct download: [MediaGrab-0.5.0.apk](https://github.com/Alistairccc/media-grab-android/releases/download/v0.5.0/MediaGrab-0.5.0.apk)
+Direct download: [MediaGrab-0.5.1.apk](https://github.com/Alistairccc/media-grab-android/releases/download/v0.5.1/MediaGrab-0.5.1.apk)
 
 See [CHANGELOG.md](CHANGELOG.md) for version history.
 
